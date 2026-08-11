@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Restaurante Sabor Moz — sabores de Moçambique, pratos frescos e atendimento acolhedor.">
+  <title>Restaurante Sabor Moz | Sabor de Moçambique</title>
+  <style>
+    :root{--red:#b51f2a;--dark:#171717;--cream:#fff8ef;--gold:#e8a52b;--green:#1e6b45}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;color:var(--dark);background:#fff;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);box-shadow:0 2px 15px #00000012}
+    nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{font-size:1.25rem;font-weight:900}.logo span{color:var(--red)}
+    .navlinks{display:flex;gap:22px;font-weight:700;font-size:.95rem}
+    .navlinks a:hover{color:var(--red)}
+    .menu-btn{display:none;border:0;background:var(--dark);color:white;border-radius:8px;padding:9px 12px;font-size:1.1rem}
+    .hero{background:linear-gradient(120deg,#171717ee,#17171788),url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1600&q=85') center/cover;min-height:650px;color:#fff;display:flex;align-items:center}
+    .hero-content{max-width:650px;padding:90px 0}
+    .badge{display:inline-block;background:#ffffff18;border:1px solid #ffffff44;padding:7px 13px;border-radius:999px;margin-bottom:18px;font-weight:700}
+    h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;margin-bottom:20px}
+    .hero p{font-size:1.15rem;color:#f3f3f3;max-width:580px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:9px;font-weight:800;border:2px solid transparent}
+    .btn-primary{background:var(--red);color:#fff}.btn-primary:hover{background:#941923}
+    .btn-light{background:#fff;color:var(--dark)}.btn-light:hover{background:#eee}
+    section{padding:78px 0}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 38px}
+    .section-head span{color:var(--red);font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:.85rem}
+    h2{font-size:clamp(2rem,5vw,3rem);margin:8px 0 12px}
+    .section-head p{color:#666}
+    .about{background:var(--cream)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+    .about-img{height:430px;border-radius:20px;background:url('https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1000&q=85') center/cover}
+    .checklist{margin-top:20px;display:grid;gap:10px}
+    .checklist div{font-weight:700}.checklist div::first-letter{color:var(--green)}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{border:1px solid #eee;border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 8px 25px #00000008}
+    .card-img{height:190px;background-size:cover;background-position:center}
+    .card-body{padding:18px}.card-body h3{margin-bottom:5px}.card-body p{color:#666;font-size:.93rem}
+    .price{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-weight:900;color:var(--red);font-size:1.1rem}
+    .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+    .gallery div{min-height:220px;border-radius:14px;background-size:cover;background-position:center}
+    .gallery .big{grid-row:span 2;min-height:452px}
+    .contact{background:var(--dark);color:#fff}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+    .contact p{color:#ccc}.info{display:grid;gap:18px;margin-top:25px}
+    .info strong{display:block;color:#fff}.info span{color:#ccc}
+    .map{min-height:350px;border-radius:18px;background:linear-gradient(135deg,#1d6a48,#132e23);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
+    .map a{background:#fff;color:var(--dark);padding:12px 18px;border-radius:9px;font-weight:800;margin-top:15px;display:inline-block}
+    footer{background:#0d0d0d;color:#aaa;text-align:center;padding:25px}
+    footer strong{color:#fff}
+    .float-wa{position:fixed;right:18px;bottom:18px;z-index:30;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;box-shadow:0 8px 25px #0005}
+    @media(max-width:800px){
+      .navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;padding:18px 4%;flex-direction:column;box-shadow:0 10px 20px #00000012}
+      .navlinks.open{display:flex}.menu-btn{display:block}
+      .about-grid,.contact-grid{grid-template-columns:1fr}.menu-grid{grid-template-columns:1fr 1fr}
+      .gallery{grid-template-columns:1fr 1fr}.gallery .big{grid-row:auto;min-height:220px}
+    }
+    @media(max-width:520px){.menu-grid,.gallery{grid-template-columns:1fr}.hero{min-height:590px}.about-img{height:300px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#inicio">Sabor <span>Moz</span> 🍽️</a>
+      <button class="menu-btn" onclick="document.querySelector('.navlinks').classList.toggle('open')" aria-label="Abrir menu">☰</button>
+      <div class="navlinks">
+        <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#menu">Menu</a><a href="#galeria">Galeria</a><a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="container hero-content">
+    <span class="badge">🍴 Sabor autêntico de Moçambique</span>
+    <h1>Comida que faz você voltar.</h1>
+    <p>Pratos preparados com ingredientes frescos, sabor local e aquele toque especial que transforma uma refeição em uma experiência.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#menu">Ver nosso menu</a>
+      <a class="btn btn-light" href="https://wa.me/258840000000?text=Olá%20Sabor%20Moz!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">📲 Pedir pelo WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="container about-grid">
+    <div class="about-img"></div>
+    <div>
+      <span style="color:var(--red);font-weight:900;text-transform:uppercase">Sobre nós</span>
+      <h2>O sabor de Moçambique à sua mesa.</h2>
+      <p>O Sabor Moz é um restaurante-demo criado para mostrar como um negócio local pode ter uma presença profissional na internet. Aqui valorizamos receitas saborosas, atendimento próximo e ingredientes selecionados.</p>
+      <div class="checklist">
+        <div>✓ Ingredientes frescos</div><div>✓ Atendimento acolhedor</div><div>✓ Pedidos rápidos pelo WhatsApp</div><div>✓ Opções para toda a família</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="container">
+    <div class="section-head"><span>Nosso menu</span><h2>Favoritos da casa</h2><p>Exemplo de cardápio. Os preços e pratos podem ser personalizados para cada cliente.</p></div>
+    <div class="menu-grid">
+      <article class="card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85')"></div><div class="card-body"><h3>Frango Grelhado</h3><p>Frango temperado, grelhado e servido com acompanhamento.</p><div class="price"><span>350 MT</span><a href="https://wa.me/258840000000?text=Olá!%20Quero%20pedir%20Frango%20Grelhado." target="_blank">Pedir →</a></div></div></article>
+      <article class="card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=800&q=85')"></div><div class="card-body"><h3>Matapa com Arroz</h3><p>Uma combinação inspirada nos sabores tradicionais de Moçambique.</p><div class="price"><span>300 MT</span><a href="https://wa.me/258840000000?text=Olá!%20Quero%20pedir%20Matapa%20com%20Arroz." target="_blank">Pedir →</a></div></div></article>
+      <article class="card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=85')"></div><div class="card-body"><h3>Caril de Frango</h3><p>Caril cremoso acompanhado de arroz e salada fresca.</p><div class="price"><span>350 MT</span><a href="https://wa.me/258840000000?text=Olá!%20Quero%20pedir%20Caril%20de%20Frango." target="_blank">Pedir →</a></div></div></article>
+      <article class="card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=85')"></div><div class="card-body"><h3>Hambúrguer Especial</h3><p>Hambúrguer artesanal, queijo, vegetais frescos e molho da casa.</p><div class="price"><span>250 MT</span><a href="https://wa.me/258840000000?text=Olá!%20Quero%20pedir%20Hambúrguer%20Especial." target="_blank">Pedir →</a></div></div></article>
+      <article class="card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=800&q=85')"></div><div class="card-body"><h3>Sumo Natural</h3><p>Sumo preparado na hora com frutas frescas.</p><div class="price"><span>100 MT</span><a href="https://wa.me/258840000000?text=Olá!%20Quero%20pedir%20Sumo%20Natural." target="_blank">Pedir →</a></div></div></article>
+      <article class="card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=85')"></div><div class="card-body"><h3>Sobremesa da Casa</h3><p>Uma sobremesa especial para fechar a refeição.</p><div class="price"><span>180 MT</span><a href="https://wa.me/258840000000?text=Olá!%20Quero%20pedir%20a%20Sobremesa." target="_blank">Pedir →</a></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" style="background:var(--cream)">
+  <div class="container">
+    <div class="section-head"><span>Galeria</span><h2>Um pouco do nosso sabor</h2><p>Substitua estas imagens pelas fotos reais do restaurante.</p></div>
+    <div class="gallery">
+      <div class="big" style="background-image:url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85')"></div>
+      <div style="background-image:url('https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=85')"></div>
+      <div style="background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=85')"></div>
+      <div style="background-image:url('https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=800&q=85')"></div>
+      <div style="background-image:url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=85')"></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="container contact-grid">
+    <div>
+      <span style="color:#e8a52b;font-weight:900;text-transform:uppercase">Visite-nos</span>
+      <h2>Vamos conversar?</h2>
+      <p>Este é um endereço demonstrativo. Ao vender o site, substitua por dados reais do cliente.</p>
+      <div class="info">
+        <div><strong>📍 Endereço</strong><span>Av. Principal, Nampula, Moçambique</span></div>
+        <div><strong>🕐 Horário</strong><span>Segunda a Domingo · 08:00–22:00</span></div>
+        <div><strong>📞 Telefone</strong><span>+258 84 000 0000</span></div>
+      </div>
+    </div>
+    <div class="map">
+      <div><div style="font-size:3rem">📍</div><h3>Estamos em Nampula</h3><p>Localização demonstrativa.</p><a href="https://www.google.com/maps/search/?api=1&query=Nampula%2C%20Mozambique" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<a class="float-wa" href="https://wa.me/258840000000?text=Olá%20Sabor%20Moz!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="WhatsApp">☏</a>
+
+<footer><div class="container">© 2026 <strong>Restaurante Sabor Moz</strong> · Site demonstrativo criado para apresentação comercial.</div></footer>
+</body>
+</html>
